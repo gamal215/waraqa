@@ -34,3 +34,7 @@ const s = Waraqa.sheet({ seed: 1, level: 3, dict: 6, drills: 4, reading: true })
 ## الرخصة
 
 Apache-2.0 — انظر `LICENSE` و`NOTICE`.
+
+## الخطوط (الإصدار 0.2.0)
+
+العرض التجريبي فيه منتقي خط: أميري، أميري قرآن، نوتو نسخ، أو خط النظام. الخطوط مجمّعة في `fonts/` فتعمل دون اتصال، وتحت SIL Open Font License 1.1 (انظر `NOTICE` و`fonts/OFL.txt`). الاختيار يُحفظ في المتصفح فقط. لا تغيير في الشيفرة أو النتائج.
