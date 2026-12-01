@@ -1,0 +1,13 @@
+{
+  "name": "waraqa",
+  "version": "0.1.0",
+  "description": "ورقة — مولّد أوراق عمل للطباعة: إملاء وتشكيل أواخر وقراءة بطلاقة، بالبذرة، مع مفتاح إجابة، يعمل دون اتصال",
+  "type": "module",
+  "main": "./dist/waraqa.js",
+  "files": ["dist", "src", "test", "demo", "README.md", "LICENSE", "NOTICE", "CITATION.cff"],
+  "scripts": { "test": "node test/test.mjs && node test/heldout.mjs" },
+  "keywords": ["arabic", "worksheet", "education", "elementary", "offline", "printable"],
+  "author": "جمال أيمن",
+  "license": "Apache-2.0",
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
