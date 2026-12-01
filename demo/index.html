@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورقة — مولّد أوراق العمل</title>
+<style>
+  :root { --ink:#23201d; --soft:#6b645c; --line:#e5dfd7; --bg:#fbfaf7; --accent:#5a4a7a; --warn:#8a5a00; --chip:#f2eef8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Times New Roman",serif; line-height:1.9; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  h1 { font-size:2.1rem; margin:0 0 4px; font-weight:700; }
+  .sub { color:var(--soft); margin:0 0 26px; font-size:1.02rem; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:20px; }
+  .row { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; }
+  label { display:block; font-size:.85rem; color:var(--soft); margin-bottom:6px; }
+  input,select { font:inherit; font-size:1.05rem; padding:8px 10px; border:1px solid var(--line);
+    border-radius:9px; background:#fff; color:var(--ink); min-width:80px; }
+  button { font:inherit; font-size:1.05rem; padding:9px 22px; border-radius:9px; border:1px solid var(--accent);
+    background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); }
+  .sheet { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 30px; }
+  .sheet h2 { font-size:1.25rem; margin:22px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .sheet h2:first-child { margin-top:0; }
+  .big { font-size:1.5rem; }
+  .line { border-bottom:1px dotted var(--soft); min-height:2em; margin:6px 0; }
+  .dline { display:flex; align-items:flex-end; gap:14px; margin:10px 0; }
+  .dline .n { color:var(--soft); }
+  .dline .w { flex:1; }
+  .choices { display:flex; flex-wrap:wrap; gap:10px; margin:4px 0 12px; }
+  .ch { background:var(--chip); border-radius:9px; padding:2px 16px; font-size:1.3rem; }
+  .passage { font-size:1.7rem; line-height:2.2; }
+  .key { border-top:2px dashed var(--line); margin-top:18px; padding-top:10px; }
+  .key .a { color:var(--accent); font-weight:700; }
+  .key .r { color:var(--warn); font-size:.9rem; }
+  .meta { color:var(--soft); font-size:.9rem; }
+  .name-row { display:flex; justify-content:space-between; color:var(--soft); font-size:1rem; margin-bottom:10px; }
+  @media print { .noprint { display:none; } body { background:#fff; } .sheet { border:none; } }
+</style>
+<main>
+  <h1>ورقة</h1>
+  <p class="sub">مولّد أوراق عمل للطباعة: قسم إملاء (المعلم يملي والمفتاح مشكول)، وقسم تشكيل أواخر بالقاعدة والسبب، وقسم قراءة بطلاقة بعدد الكلمات. نفس البذرة تعيد الورقة نفسها — اكتبها في دفترك وارجع لها وقت ما تشاء. يعمل في الصفحة نفسها بلا خادم.</p>
+
+  <div class="panel noprint">
+    <div class="row">
+      <div><label>البذرة</label><input id="seed" type="number" value="1" min="0"></div>
+      <div>
+        <label>المستوى</label>
+        <select id="level">
+          <option value="1">١ — أول</option>
+          <option value="2">٢ — أوسط</option>
+          <option value="3" selected>٣ — أعلى</option>
+        </select>
+      </div>
+      <div><label>كلمات الإملاء</label><input id="dict" type="number" value="6" min="0" max="12"></div>
+      <div><label>تدريبات التشكيل</label><input id="drills" type="number" value="4" min="0" max="8"></div>
+      <div>
+        <label>قسم القراءة</label>
+        <select id="reading"><option value="1" selected>نعم</option><option value="0">لا</option></select>
+      </div>
+      <button id="go">أنشئ الورقة</button>
+      <button id="keybtn" class="ghost">إظهار المفتاح</button>
+      <button id="print" class="ghost">اطبع</button>
+    </div>
+  </div>
+
+  <div id="out"></div>
+  <p class="meta noprint">معاملات الرابط:</p>
+  <code dir="ltr" class="noprint" style="display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 12px">?seed=1&level=3&dict=6&drills=4&reading=1&key=1&auto=1</code>
+</main>
+<script src="../dist/waraqa.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { showKey: false, s: null };
+
+function render() {
+  const s = state.s; if (!s) return;
+  let h = `<div class="sheet">`;
+  h += `<div class="name-row"><span>الاسم: ............................</span><span>التاريخ: ....../....../......</span><span>بذرة الورقة: ${s.seed}</span></div>`;
+  if (s.dictation.length) {
+    h += `<h2>أولًا: الإملاء — استمع واكتب</h2>`;
+    s.dictation.forEach((w, i) => { h += `<div class="dline"><span class="n">${i + 1}.</span><span class="w line"></span></div>`; });
+  }
+  if (s.drills.length) {
+    h += `<h2>ثانيًا: التشكيل — أكمل حركة آخر الكلمة المحددة</h2>`;
+    s.drills.forEach((d, i) => {
+      h += `<div class="big">${i + 1}. ${d.context}</div>`;
+      h += `<div class="choices">${d.choices.map((c) => `<span class="ch">${c}</span>`).join('')}</div>`;
+    });
+  }
+  if (s.reading) {
+    h += `<h2>ثالثًا: القراءة — اقرأ جهرًا (${s.reading.words} كلمة)</h2>`;
+    h += `<div class="big" style="color:var(--soft);font-size:1.05rem">${s.reading.title}</div>`;
+    h += `<div class="passage">${s.reading.text}</div>`;
+  }
+  if (state.showKey) {
+    h += `<div class="key"><h2>مفتاح الإجابة</h2>`;
+    if (s.dictation.length) h += `<div><span class="a">الإملاء:</span> ${s.dictation.join('، ')}</div>`;
+    s.drills.forEach((d, i) => { h += `<div><span class="a">${i + 1}. ${d.word}</span> <span class="r">${d.reason}</span></div>`; });
+    h += `</div>`;
+  }
+  h += `</div>`;
+  $('out').innerHTML = h;
+  $('keybtn').textContent = state.showKey ? 'إخفاء المفتاح' : 'إظهار المفتاح';
+}
+function build() {
+  state.s = Waraqa.sheet({ seed: +$('seed').value, level: +$('level').value,
+    dict: +$('dict').value, drills: +$('drills').value, reading: $('reading').value === '1' });
+  render();
+}
+$('go').onclick = build;
+$('keybtn').onclick = () => { state.showKey = !state.showKey; render(); };
+$('print').onclick = () => window.print();
+const q = new URLSearchParams(location.search);
+for (const k of ['seed', 'level', 'dict', 'drills', 'reading']) if (q.get(k)) $(k).value = q.get(k);
+if (q.get('key') === '1') state.showKey = true;
+if (q.get('auto') === '1') build();
+</script>
