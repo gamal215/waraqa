@@ -7,7 +7,7 @@
   :root { --ink:#23201d; --soft:#6b645c; --line:#e5dfd7; --bg:#fbfaf7; --accent:#5a4a7a; --warn:#8a5a00; --chip:#f2eef8; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Times New Roman",serif; line-height:1.9; }
+    font-family:var(--font); line-height:1.9; }
   main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
   h1 { font-size:2.1rem; margin:0 0 4px; font-weight:700; }
   .sub { color:var(--soft); margin:0 0 26px; font-size:1.02rem; }
@@ -39,6 +39,7 @@
 </style>
 <main>
   <h1>ورقة</h1>
+<div style="text-align:center;font-size:.9rem;margin:.3rem 0"><label for="fontpick">الخط</label> <select id="fontpick"></select></div>
   <p class="sub">مولّد أوراق عمل للطباعة: قسم إملاء (المعلم يملي والمفتاح مشكول)، وقسم تشكيل أواخر بالقاعدة والسبب، وقسم قراءة بطلاقة بعدد الكلمات. نفس البذرة تعيد الورقة نفسها — اكتبها في دفترك وارجع لها وقت ما تشاء. يعمل في الصفحة نفسها بلا خادم.</p>
 
   <div class="panel noprint">
@@ -68,6 +69,7 @@
   <p class="meta noprint">معاملات الرابط:</p>
   <code dir="ltr" class="noprint" style="display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 12px">?seed=1&level=3&dict=6&drills=4&reading=1&key=1&auto=1</code>
 </main>
+<script src="../fonts/picker.js"></script>
 <script src="../dist/waraqa.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
